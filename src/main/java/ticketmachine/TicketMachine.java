@@ -1,8 +1,10 @@
 package ticketmachine;
 
 /**
- * TicketMachine models a naive ticket machine that issues flat-fare tickets. The price of a ticket is specified via the
- * constructor. It is a naive machine in the sense that it trusts its users to insert enough money before trying to print a
+ * TicketMachine models a naive ticket machine that issues flat-fare tickets.
+ * The price of a ticket is specified via the
+ * constructor. It is a naive machine in the sense that it trusts its users to
+ * insert enough money before trying to print a
  * ticket. It also assumes that users enter sensible amounts.
  *
  * @author David J. Barnes and Michael Kolling
@@ -19,7 +21,8 @@ public class TicketMachine {
 	/**
 	 * Create a machine that issues tickets of the given price.
 	 *
-	 * @param ticketCost the price of a ticket, >=0
+	 * @param ticketCost the price of a ticket, > 0
+	 * @throws IllegalArgumentException if ticketCost is not positive
 	 */
 	public TicketMachine(int ticketCost) {
 		// Test de validité du paramètre
@@ -63,6 +66,10 @@ public class TicketMachine {
 	 * @throws IllegalArgumentException if amount is not positive
 	 */
 	public void insertMoney(int amount) {
+		// Test de validité du paramètre (S9)
+		if (amount <= 0) {
+			throw new IllegalArgumentException("Amount must be positive");
+		}
 		balance = balance + amount;
 	}
 
@@ -72,16 +79,26 @@ public class TicketMachine {
 	 * @return the balance
 	 */
 	public int refund() {
-		System.out.println("Je vous rends : " + balance + " centimes");
-		return balance;
+		int rendu = balance;
+		balance = 0; // S8 : la balance est remise à zéro
+		System.out.println("Je vous rends : " + rendu + " centimes");
+		return rendu; // S7 : on rend ce qui n'a pas été consommé
 	}
 
 	/**
-	 * Print a ticket. Update the total collected and reduce the balance 
+	 * Print a ticket. Update the total collected and reduce the balance
 	 *
 	 * @return vrai si le ticket a été imprimé, faux sinon
 	 */
 	public boolean printTicket() {
+		// S3 : pas assez d'argent, on n'imprime pas
+		if (balance < price) {
+			return false;
+		}
+		// S5 : la balance est décrémentée du prix du ticket
+		balance = balance - price;
+		// S6 : l'argent est collecté au moment de l'impression
+		total = total + price;
 		// Simulate the printing of a ticket.
 		System.out.println("##################");
 		System.out.println("# The BlueJ Line");
