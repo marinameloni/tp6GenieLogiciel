@@ -75,3 +75,16 @@ class TicketMachineTest {
 		// THEN le montant collecté est mis à jour
 		assertEquals(PRICE, machine.getTotal(), "Le montant collecté doit être mis à jour quand on imprime un ticket");
 	}
+
+	// s7 : refund() rend correctement la monnaie
+	@Test
+	void refundReturnsCorrectAmount() {
+		// GIVEN on a inséré de l'argent
+		machine.insertMoney(PRICE + 40);
+		// WHEN on demande un remboursement
+		int refundedAmount = machine.refund();
+		// THEN le montant remboursé est correct
+		assertEquals(PRICE + 40, refundedAmount,
+				"Le montant remboursé doit être égal à la balance avant le remboursement");
+	}
+
