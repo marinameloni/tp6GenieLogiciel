@@ -88,3 +88,13 @@ class TicketMachineTest {
 				"Le montant remboursé doit être égal à la balance avant le remboursement");
 	}
 
+	// S8 : refund() remet la balance à zéro
+	@Test
+	void refundResetsBalance() {
+		// GIVEN on a inséré de l'argent
+		machine.insertMoney(PRICE + 50);
+		// WHEN on demande un remboursement
+		machine.refund();
+		// THEN la balance est remise à zéro
+		assertEquals(0, machine.getBalance(), "La balance doit être remise à zéro après un remboursement");
+	}
