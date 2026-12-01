@@ -98,3 +98,26 @@ class TicketMachineTest {
 		// THEN la balance est remise à zéro
 		assertEquals(0, machine.getBalance(), "La balance doit être remise à zéro après un remboursement");
 	}
+
+	// s9 : on ne peut pas insérer un montant négatif
+	@Test
+	void cannotInsertNegativeAmount() {
+		// GIVEN une machine vierge (initialisée dans @BeforeEach)
+		// WHEN on tente d'insérer un montant négatif
+		// THEN une exception est levée
+		assertThrows(IllegalArgumentException.class, () -> machine.insertMoney(-10),
+				"Onne peut pas insérer un montant négatif");
+	}
+
+	// S10 : on ne peut pas créer de machine qui délivre des tickets dont le prix
+	// est négatif
+	@Test
+	void cannotCreateMachineWithNegativePrice() {
+		// GIVEN un prix négatif
+		int negativePrice = -50;
+		// WHEN on tente de créer une machine avec ce prix
+		// THEN une exception est levée
+		assertThrows(IllegalArgumentException.class, () -> new TicketMachine(negativePrice),
+				"On ne peut pas créer une machine avec un prix négatif");
+	}
+}
