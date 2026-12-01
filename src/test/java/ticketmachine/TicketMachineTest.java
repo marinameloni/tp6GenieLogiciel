@@ -52,3 +52,26 @@ class TicketMachineTest {
 		// THEN On peut imprimer le ticket
 		assertTrue(machine.printTicket(), "Le ticket devrait être imprimé si le montant est suffisant");
 	}
+
+	// S5 : Quand on imprime un ticket la balance est décrémentée du prix du ticket
+	@Test
+	void balanceDecreasesWhenTicketPrinted() {
+		// GIVEN on a inséré plus que le prix
+		machine.insertMoney(PRICE + 20);
+		// WHEN on imprime un ticket
+		machine.printTicket();
+		// THEN la balance est diminuée du prix du ticket
+		assertEquals(20, machine.getBalance(), "La balance doit être décrémentée du prix du ticket");
+	}
+
+	// S6 : Le montant collecté est mis à jour quand on imprime un ticket (pas
+	// avant).
+	@Test
+	void totalIncreasesWhenTicketPrinted() {
+		// GIVEN on a inséré plus que le prix
+		machine.insertMoney(PRICE + 30);
+		// WHEN on imprime un ticket
+		machine.printTicket();
+		// THEN le montant collecté est mis à jour
+		assertEquals(PRICE, machine.getTotal(), "Le montant collecté doit être mis à jour quand on imprime un ticket");
+	}
